@@ -1,0 +1,24 @@
+{
+  "run_utc": "2026-12-27T06:19:16Z",
+  "artifacts": [
+    {
+      "name": "verifier-divergence-corpus",
+      "pinned_commit": "79df59f7b22a507ddc80cdeff22d6fe07468a269",
+      "check": "sha256sum -c manifest.sha256",
+      "entries": 8,
+      "result": "true"
+    },
+    {
+      "name": "ccs-conformance-vectors/v1.4.0-conformance",
+      "pinned_commit": "25fd30277c342dd56605c29d3afbfc0c1f679211",
+      "check": "independent_checker.py",
+      "summary": {
+        "cases": "Cases:  66/66",
+        "receipts": "Receipts verified: 73/73"
+      },
+      "result": "true"
+    }
+  ],
+  "overall": "true",
+  "note": "Rerun any time; results must match published verdicts. Disagreement = file an issue with this report attached."
+}
