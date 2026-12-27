@@ -13,6 +13,9 @@
 
 ## Verify it yourself (90 seconds, no registration)
 
+![real terminal: minimal reproduction, clean environment](docs/repro-demo.svg)
+
+
 ```bash
 git clone https://github.com/DSHCorrectover/verifier-divergence-corpus.git
 cd verifier-divergence-corpus && python3 replay/run_all.py   # fixed vectors, offline, stdlib
