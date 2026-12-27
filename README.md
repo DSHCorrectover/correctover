@@ -187,15 +187,15 @@ IETF Internet-Draft: [draft-correctover-ccs](https://datatracker.ietf.org/doc/dr
 
 ## Commercial
 
-| Offering | Price (USD) |
-|----------|-------------|
-| Runtime SDK + scanner (this package) | **Free for evaluation** |
-| Standard evidence-grade audit (CCS-mapped) | scoped 1:1 — see below |
-| Deep audit + PoC + remediation roadmap | **$8,000+** |
-| Private deploy / integration support | scoped 1:1 |
-| Annual retainer (monitoring + emergency) | **$25,000/yr** |
+What we sell is what your own agents cannot produce: independent, conflict-free verification and replayable evidence — not one-off reviews.
 
-Formal quote follows written scoping (async email only). Contact: **wangguigui@correctover.com**
+| Offering | Model |
+|----------|-------|
+| Runtime SDK + scanner (this package) | **Free for evaluation** |
+| Independent verification of agent action evidence (replayable bytes, execution/reporting divergence, three-state `not established` verdicts) | engagement-scoped — quoted 1:1 after written scoping |
+| Continuous verification (CI conformance gate + verdicts feed) | subscription — scoped 1:1 |
+
+Missing anchors are reported `not established`, never silently filled. Formal quote follows written scoping (async email only). Contact: **wangguigui@correctover.com**
 
 ## Documentation
 
