@@ -1,24 +1,38 @@
-# Correctover — AI Agent Runtime Authorization & Evidence Verification
+# Correctover — Verifiable runtime security for AI agent tool calls
 
-[**Commercial verification engagements — court-ready dossier**](https://dshcorrectover.github.io/correctover-recovery-admission/services.html) · [**Independent audit & conformance**](https://dshcorrectover.github.io/correctover-recovery-admission/services.html)
+**What this is:** a fail-closed runtime guard + independent verification data for AI agent tool calls. Every consequential action produces an Ed25519-signed receipt that a third party can verify offline — no access to our servers, no trust in our dashboards.
 
-[![npm version](https://img.shields.io/npm/v/correctover.svg)](https://www.npmjs.com/package/correctover)
-[![License: Source-available](https://img.shields.io/badge/license-Source--available-blue.svg)](./LICENSE)
-[![IETF Draft](https://img.shields.io/badge/IETF-draft--correctover--ccs-007ec6.svg)](https://datatracker.ietf.org/doc/draft-correctover-ccs/)
+**Who it is for:** MCP enterprise security teams and agent-platform operators who need to answer one question an auditor will ask: *"you report BLOCK — prove nothing actually executed, and prove the verifier that decided it isn't the one that drifted."*
 
-> **30-second demo:** `npx correctover-scan --demo`
-> **5-minute integration:** `npm install correctover` → add the GuardrailProvider → done.
+**The incidents this addresses (all public, replayable):**
+- a guard layer reported BLOCK while the wrapped tool executed 4 times underneath (report-layer vs execution-layer divergence — public thread with maintainer confirmation)
+- the same signature verifying to opposite outcomes across 11 mainstream implementations (verifier divergence — [DOI](https://doi.org/10.5281/zenodo.24618874))
+- "the vendor says it's fixed" — with no evidence a third party can re-check
 
-Correctover is a runtime security layer for AI agents that authorizes tool calls before
-execution and produces cryptographically-signed evidence receipts after execution. It
-implements the **CCS (Conformance Protocol for Agentic Runtime Systems)** 7-dimension
-verification standard — Structure, Schema, Latency, Cost, Identity, Integrity, Security.
+**Status: experimental.** The CCS draft is an *individual* IETF submission — **not an RFC or IETF endorsement**. Nothing here is a production-mature product; what is production-grade is the evidence discipline: fixed vectors, pinned SHA-256 manifests, offline replay.
 
+## Verify it yourself (90 seconds, no registration)
+
+```bash
+git clone https://github.com/DSHCorrectover/verifier-divergence-corpus.git
+cd verifier-divergence-corpus && python3 replay/run_all.py   # fixed vectors, offline, stdlib
 ```
-Agent → Tool Call → [Correctover Guardrail] → Allow / Block → Signed Receipt
-                              ↓
-                    SSRF · Command Injection · Credential Exfil · Prompt Injection
-```
+Or the one-command demo: `npx correctover-scan --demo`
+
+**[reproduce/](./reproduce/)** — one-script hash-verified reproduction of the published corpora (manifest vs bytes, per-artifact PASS/FAIL report). Docker path: experimental.
+
+## What's open, what's commercial
+
+| Module | Repo | License |
+|---|---|---|
+| **atlas** — frozen census snapshots, manifests, hashes | [mcp-atlas-census](https://github.com/DSHCorrectover/mcp-atlas-census) | data CC0 / ODC-BY |
+| **fixtures** — conformance vectors, divergence corpus | [ccs-conformance-vectors](https://github.com/DSHCorrectover/ccs-conformance-vectors) · [verifier-divergence-corpus](https://github.com/DSHCorrectover/verifier-divergence-corpus) | CC0 (vectors) |
+| **ccs-core** — spec implementation, verifier | [ccs-verifier](https://github.com/DSHCorrectover/ccs-verifier) (PyPI 1.8.2) | MIT checker / ELv2 (PyPI) |
+| **scanner** — CLI | [correctover-scan](https://github.com/DSHCorrectover/correctover-scan) (npm) | source-available |
+| **fuse / runtime** — fail-closed interception | [agent-runtime-guard](https://github.com/DSHCorrectover/agent-runtime-guard) · [guard-sdk](https://github.com/DSHCorrectover/guard-sdk) | MIT |
+| **registered datasets** — government-registered assets | [sjdj-data-asset-registration-20261123](https://github.com/DSHCorrectover/sjdj-data-asset-registration-20261123) | registered asset, licensing on request |
+
+Enterprise baseline / pilot: [verification-kit & contact](https://dshcorrectover.github.io/correctover-recovery-admission/services.html)
 
 ## Why Correctover?
 
