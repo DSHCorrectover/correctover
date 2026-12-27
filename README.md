@@ -187,9 +187,9 @@ IETF Internet-Draft: [draft-correctover-ccs](https://datatracker.ietf.org/doc/dr
 | Offering | Price (USD) |
 |----------|-------------|
 | Runtime SDK + scanner (this package) | **Free for evaluation** |
-| Standard human audit (CCS-mapped, evidence-grade) | **$2,500** |
+| Standard evidence-grade audit (CCS-mapped) | scoped 1:1 — see below |
 | Deep audit + PoC + remediation roadmap | **$8,000+** |
-| Private deploy / integration support | **$5,000** |
+| Private deploy / integration support | scoped 1:1 |
 | Annual retainer (monitoring + emergency) | **$25,000/yr** |
 
 Formal quote follows written scoping (async email only). Contact: **wangguigui@correctover.com**
